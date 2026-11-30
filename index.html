@@ -4,7 +4,7 @@
 <title>F1 — The Racing Archive 2026</title>
 <style>
 :root{--bg:#07080a;--fg:#f4f2ed;--mute:#9a9aa0;--red:#e10600;--line:#ffffff1f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Arial,sans-serif}
 .bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:var(--red);box-shadow:0 0 18px var(--red);width:0;z-index:50}
 header{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:40;display:flex;justify-content:space-between;padding:18px 5vw;font-size:11px;letter-spacing:.22em;font-weight:800;mix-blend-mode:difference}
 header b{color:#fff}
@@ -40,13 +40,13 @@ p.lead{color:#b5b5ba;line-height:1.8;max-width:520px;font-size:15px}
 .src{font-size:10px;color:#6f7077;margin-top:18px;line-height:1.7}
 /* pinned track */
 .pin{height:420vh;padding:0}.stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:0 6vw}
-.steps{position:relative;height:300px}.step{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:.6s}.step.on{opacity:1;transform:none}
+.steps{display:grid;min-height:0}.step{grid-area:1/1;opacity:0;transform:translateY(40px);transition:.6s}.step.on{opacity:1;transform:none}
 .step h3{font-size:clamp(34px,5vw,64px);margin:12px 0;text-transform:uppercase;letter-spacing:-.06em;line-height:.9}.step p{color:#b5b5ba;line-height:1.8;font-size:14px;max-width:440px}
 #trk{width:100%;max-height:78vh;overflow:visible}
 /* horizontal teams */
 .hz{height:600vh;padding:0}.hzs{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
 .hzh{padding:0 6vw 4vh}.rail{display:flex;gap:18px;padding:0 6vw;will-change:transform}
-.tc{--c:#e10600;flex:0 0 min(78vw,430px);height:56vh;min-height:360px;position:relative;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#0c0d10),#0b0c0f 70%);padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .2s,border-color .3s;transform-style:preserve-3d}
+.tc{--c:#e10600;flex:0 0 min(78vw,430px);height:min(56vh,52dvh);min-height:360px;position:relative;border:1px solid var(--line);background:linear-gradient(160deg,color-mix(in srgb,var(--c) 30%,#0c0d10),#0b0c0f 70%);padding:26px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;transition:transform .2s,border-color .3s;transform-style:preserve-3d}
 .tc:hover{border-color:var(--c)}
 .tc .no{position:absolute;right:-10px;top:-24px;font-size:200px;font-weight:950;letter-spacing:-.1em;color:#ffffff09}
 .tc .mini{width:100%;color:var(--c);margin-top:6px;transition:transform .6s}.tc:hover .mini{transform:translateX(14px)}
@@ -60,21 +60,22 @@ p.lead{color:#b5b5ba;line-height:1.8;max-width:520px;font-size:15px}
 footer{padding:12vh 6vw 6vh;background:#050607;border-top:1px solid var(--line)}
 footer .big{font-size:clamp(50px,13vw,170px);font-weight:950;letter-spacing:-.09em;line-height:.8;text-transform:uppercase}
 footer p{color:#666;font-size:10px;line-height:1.8;max-width:760px;margin-top:40px}
-@media(max-width:760px){.cg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr 1fr}.stick{grid-template-columns:1fr;align-content:center;gap:0}.steps{height:230px}#trk{max-height:42vh}.cue{display:none}.hstats{gap:22px}}
+@media(max-width:760px){.cg{grid-template-columns:1fr 1fr}.rg{grid-template-columns:1fr 1fr}.stick{grid-template-columns:1fr;align-content:center;gap:0}.steps{height:auto}#trk{max-height:42vh}.cue{display:none}.hstats{gap:22px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 span{transform:none}.reveal{opacity:1;transform:none}}
 
-.pin,.hz{overflow:visible}html{overflow-x:clip}
+.pin,.hz{overflow:visible}@supports (overflow:clip){body{overflow-x:clip}}
 .hero{min-height:100vh;min-height:100svh}.stick,.hzs{height:100vh;height:100dvh}
-.pin{height:420vh}.hz{height:560vh}
+.pin{height:560vh}.hz{height:640vh}
 .hvid,.tc .tm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.hvid{opacity:.45;z-index:0}.tc .tm{opacity:.35;z-index:0}.tc>*{position:relative;z-index:1}.tc .no{z-index:0}
 .hero>*:not(.hvid){position:relative;z-index:1}.hero .road,.hero #car,.hero .lines,.hero .cue{position:absolute}
 @media(max-width:1100px){section{padding:12vh 5vw}.stick{gap:3vw}.tc{flex-basis:min(62vw,400px)}.cg{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){header{padding:14px 5vw;font-size:9px;mix-blend-mode:normal;background:linear-gradient(#07080acc,transparent)}h1{font-size:clamp(44px,16vw,90px)}h2{font-size:clamp(34px,11vw,64px)}
-section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-size:24px}.step h3{font-size:clamp(28px,9vw,44px)}.step p,p.lead{font-size:13.5px}.steps{height:210px}.tc{flex-basis:80vw;height:54vh;min-height:320px;padding:20px}.tc .no{font-size:140px}.pin{height:380vh}.hz{height:520vh}.cc{padding:20px 14px}}
+section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-size:24px}.step h3{font-size:clamp(28px,9vw,44px)}.step p,p.lead{font-size:13.5px}.steps{height:auto}.tc{flex-basis:80vw;height:48dvh;min-height:300px;padding:18px}.hzh{padding-bottom:2vh}.hzh h2{font-size:clamp(30px,9vw,52px)}.tc .mini{max-height:70px}.tc .no{font-size:140px}.pin{height:520vh}.hz{height:600vh}.cc{padding:20px 14px}}
 @media(max-width:380px){.cg,.rg{grid-template-columns:1fr}.hstats{flex-wrap:wrap}}
-@media(max-height:480px) and (orientation:landscape){h1{font-size:15vh}.hero{padding-top:18vh}.steps{height:150px}.step p{display:none}.tc{height:60vh;min-height:240px}.hzh h2{font-size:9vh}}
+@media(max-height:480px) and (orientation:landscape){h1{font-size:15vh}.hero{padding-top:18vh}.steps{height:auto}.step p{display:none}.tc{height:60vh;min-height:240px}.hzh h2{font-size:9vh}}
 @media(hover:none){.tc:hover .mini{transform:none}}
 @media(prefers-reduced-motion:reduce){.pin,.hz{height:auto}.stick,.hzs{position:static;height:auto}.rail{flex-wrap:wrap;transform:none!important}}
+.av{width:34px;height:34px;border-radius:50%;object-fit:cover;background:var(--c);color:#000;display:inline-grid;place-items:center;font:800 11px/1 system-ui;margin-right:8px;vertical-align:middle;font-style:normal}.dv{display:flex;align-items:center;font-size:12px}@media(max-width:760px){.dv{font-size:11px}.av{width:28px;height:28px}}
 </style></head><body>
 <div class="bar" id="bar"></div>
 <header><span><b>F1</b> / RACING ARCHIVE</span><span>SEASON 2026</span></header>
@@ -153,10 +154,10 @@ section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-
 
 <script>
 const T=[["McLaren","MCL40","Mercedes","#ff8000","Lando Norris","Oscar Piastri"],["Mercedes","W17","Mercedes","#00d2be","George Russell","Kimi Antonelli"],["Red Bull","RB22","Red Bull Ford","#3671c6","Max Verstappen","Isack Hadjar"],["Ferrari","SF-26","Ferrari","#e10600","Charles Leclerc","Lewis Hamilton"],["Williams","FW48","Mercedes","#2f7bff","Carlos Sainz","Alex Albon"],["Racing Bulls","VCARB 03","Red Bull Ford","#78a8ff","Liam Lawson","Arvid Lindblad"],["Aston Martin","AMR26","Honda","#18a08f","Fernando Alonso","Lance Stroll"],["Haas","VF-26","Ferrari","#d9d9d9","Oliver Bearman","Esteban Ocon"],["Audi","R26","Audi","#ff2a2a","Nico Hülkenberg","Gabriel Bortoleto"],["Alpine","A526","Mercedes","#2a9dff","Pierre Gasly","Franco Colapinto"],["Cadillac","MAC-26","Ferrari","#c5bba5","Sergio Pérez","Valtteri Bottas"]];
-const MEDIA={heroVideo:"",heroPoster:"",teams:{}}; // add your own licensed video/photo URLs, e.g. teams:{"Ferrari":"photos/ferrari.jpg"}
+const MEDIA={heroVideo:"",heroPoster:"",teams:{},drivers:{}}; // your own licensed media. teams:{"Ferrari":"ferrari.jpg"}  drivers:{"Charles Leclerc":"leclerc.jpg"}
 const $=s=>document.querySelector(s);
 if(MEDIA.heroVideo){const v=document.createElement("video");v.className="hvid";v.src=MEDIA.heroVideo;v.poster=MEDIA.heroPoster;v.muted=v.loop=v.playsInline=v.autoplay=true;v.setAttribute("playsinline","");$("#top").prepend(v)}
-$("#rail").innerHTML=T.map((t,i)=>`<div class="tc" style="--c:${t[3]}">${MEDIA.teams[t[0]]?`<img class="tm" loading="lazy" src="${MEDIA.teams[t[0]]}" alt="${t[0]} ${t[1]}" onerror="this.remove()">`:""}<div class="no">${String(i+1).padStart(2,"0")}</div><div><small>${t[1]}</small><h3>${t[0]}</h3><span class="pu">${t[2]} POWER</span><svg class="mini" viewBox="0 0 420 110"><use href="#car"/></svg></div><div class="dr"><span>${t[4]}</span><span>${t[5]}</span></div></div>`).join("");
+$("#rail").innerHTML=T.map((t,i)=>`<div class="tc" style="--c:${t[3]}">${MEDIA.teams[t[0]]?`<img class="tm" loading="lazy" src="${MEDIA.teams[t[0]]}" alt="${t[0]} ${t[1]}" onerror="this.remove()">`:""}<div class="no">${String(i+1).padStart(2,"0")}</div><div><small>${t[1]}</small><h3>${t[0]}</h3><span class="pu">${t[2]} POWER</span><svg class="mini" viewBox="0 0 420 110"><use href="#car"/></svg></div><div class="dr">${[t[4],t[5]].map(n=>`<span class="dv">${MEDIA.drivers[n]?`<img class="av" src="${MEDIA.drivers[n]}" alt="${n}" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'${n.split(" ").map(w=>w[0]).join("").slice(0,2)}'}))">`:`<i class="av">${n.split(" ").map(w=>w[0]).join("").slice(0,2)}</i>`}${n}</span>`).join("")}</div></div>`).join("");
 $("#mq").innerHTML=("<span>Formula</span><span>One</span><span>2026</span><span>No lift</span><span>Full send</span><span>Pole</span>").repeat(8);
 $("#lines").innerHTML=Array.from({length:14},(_,i)=>`<i style="top:${15+i*5.2}%;left:${Math.random()*40+30}%;width:${80+Math.random()*220}px;animation-duration:${.6+Math.random()*1.2}s;animation-delay:${Math.random()*2}s"></i>`).join("");
 const steps=[...document.querySelectorAll(".step")],tp=$("#tp"),L=tp.getTotalLength(),tg=$("#tg"),dot=$("#dot");
@@ -166,9 +167,9 @@ const prog=el=>{const r=el.getBoundingClientRect();return clamp(-r.top/(r.height
 function fx(){
  const y=scrollY,mx=document.documentElement.scrollHeight-innerHeight;$("#bar").style.width=(y/mx*100)+"%";
  const h=clamp(y/innerHeight),c=$("#car");c.style.transform=`translateX(${h*(innerWidth+100)-(1-h)*0+ (1-h)*innerWidth*.12}px) translateY(${-h*20}px) skewX(${-h*10}deg)`;
- const p=prog($("#tech")),d=p*L;tg.style.strokeDashoffset=L-d;const pt=tp.getPointAtLength(d);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
- const k=Math.max(0,Math.min(3,Math.floor(p*4)));steps.forEach((s,i)=>s.classList.toggle("on",i===k));
- const hp=prog($("#teams")),rail=$("#rail");rail.style.transform=`translateX(${-hp*Math.max(0,rail.scrollWidth-innerWidth+innerWidth*.08)}px)`;
+ const p=clamp(prog($("#tech"))/.8),d=p*L;tg.style.strokeDashoffset=L-d;const pt=tp.getPointAtLength(d);dot.setAttribute("cx",pt.x);dot.setAttribute("cy",pt.y);
+ const k=Math.max(0,Math.min(3,Math.floor(p*3.999)));steps.forEach((s,i)=>s.classList.toggle("on",i===k));
+ const hp=clamp(prog($("#teams"))/.85),rail=$("#rail");rail.style.transform=`translateX(${-hp*Math.max(0,rail.scrollWidth-innerWidth+innerWidth*.08)}px)`;
 }
 let b=0;addEventListener("scroll",()=>{if(!b){b=1;requestAnimationFrame(()=>{fx();b=0})}},{passive:true});addEventListener("resize",fx);fx();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(count);io.unobserve(e.target)}),{threshold:.2});
