@@ -88,6 +88,31 @@ section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-
 .po h3{margin:6px 0 0;font-size:clamp(17px,2.4vw,30px);line-height:.92;text-transform:uppercase;letter-spacing:-.05em}
 @media(max-width:1100px){.pw{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){.pw{grid-template-columns:repeat(2,1fr);gap:10px}.po .pi{padding:11px}.po small{font-size:8px}}
 .po{cursor:pointer}.po .add{position:absolute;top:14px;right:10px;z-index:5;font-size:8px;letter-spacing:.16em;font-weight:800;background:#000b;padding:5px 8px;border:1px solid #fff4}
+.hero .rc,.hero .ghost{position:absolute;z-index:0}.rc{left:0;height:auto;opacity:.55;animation:pass linear infinite;filter:drop-shadow(0 10px 12px #000)}
+@keyframes pass{from{transform:translateX(-60vw)}to{transform:translateX(125vw)}}
+.hero .ghost{right:-5vw;top:14%;font-size:clamp(110px,28vw,420px);font-weight:950;letter-spacing:-.1em;color:#ffffff07;white-space:nowrap;pointer-events:none}
+.lane{background:#09090c;padding-bottom:12vh}.lanes{margin:44px -6vw 0}.ln{position:relative;height:clamp(64px,12vw,120px);border-block:1px dashed #ffffff24;background:repeating-linear-gradient(90deg,#ffffff07 0 60px,transparent 60px 120px)}
+.lc{position:absolute;left:0;top:0;height:100%;width:auto;will-change:transform;filter:drop-shadow(0 8px 10px #000)}
+.po.in{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:opacity .9s,transform .25s ease-out;box-shadow:0 30px 60px -30px var(--c)}
+.po img{scale:1.14;translate:0 var(--py,0px)}.po .pn{translate:0 calc(var(--py,0px)*-1.7)}
+.po .gl{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),#ffffff2e,transparent 48%);opacity:0;transition:opacity .3s}.po:hover .gl{opacity:1}
+.tc .mini{animation:fl 4s ease-in-out infinite}@keyframes fl{50%{translate:10px -5px}}
+.hero{height:340vh;min-height:0;padding:0!important;display:block;overflow:visible}
+.hs{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 6vw 10vh;background:#07080a}
+.hs>*{position:relative;z-index:2}
+#gl{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+.hs:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 40%,#000c 100%),linear-gradient(0deg,#07080aee 0%,transparent 46%)}
+.lb{position:absolute;left:0;right:0;height:5vh;background:#000;z-index:3}.lb.t{top:0}.lb.b{bottom:0}
+.hud{position:absolute;right:6vw;bottom:9vh;z-index:3;font-size:10px;letter-spacing:.24em;text-align:right;color:#cfcfd4}
+.hud b{font-size:clamp(34px,7vw,72px);letter-spacing:-.05em;display:inline-block;margin-right:8px;color:#fff;font-variant-numeric:tabular-nums}.hud span{display:block;color:#ff3b30;margin-top:6px}
+.hs h1{font-size:clamp(42px,8.5vw,120px)}.hs p.lead{max-width:440px;margin-top:14px!important}.hs .hstats{margin-top:20px}
+#car,.rc,.road,.lines{display:none!important}.nogl #car,.nogl .road{display:block!important}.nogl .hero{height:auto}
+.hs .eyebrow{margin-bottom:0}
+@media(max-width:760px){.hs{padding-bottom:12vh}.hud{bottom:12vh;right:5vw}.hs .hstats{display:none}.hs h1{font-size:clamp(40px,13vw,80px)}}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.hs{position:relative;height:100svh}}
+.hs .hv{position:absolute!important;z-index:0;inset:0;width:100%;height:100%;object-fit:cover}.hs .hvb{filter:blur(28px) brightness(.45) saturate(1.2);transform:scale(1.25)}.hs .hvm{filter:contrast(1.05) saturate(1.1)}
+@media(min-aspect-ratio:1/1){.hs .hvm{inset:auto;top:0;bottom:0;left:auto;right:7vw;width:calc(100dvh*.5625);height:100%}}
+.hasvid .hero{height:auto;min-height:100dvh}.hasvid .hs{position:relative}.hasvid .hud{display:none}
 </style></head><body>
 <div class="bar" id="bar"></div>
 <header><span><b>F1</b> / RACING ARCHIVE</span><span>SEASON 2026</span></header>
@@ -103,7 +128,7 @@ section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-
 <g class="wheel"><circle cx="324" cy="80" r="25" fill="#0c0c0e" stroke="#444" stroke-width="3"/><path d="M324 58v44M302 80h44M308 64l32 32M340 64l-32 32" stroke="#777" stroke-width="2"/></g>
 </symbol></defs></svg>
 
-<section class="hero" id="top">
+<section class="hero" id="top"><div class="hs"><canvas id="gl"></canvas><div class="lb t"></div><div class="lb b"></div><div class="hud"><b id="spd">0</b> KM/H<span id="shot">—</span></div>
  <div class="lines" id="lines"></div>
  <div class="eyebrow">2026 FIA Formula One World Championship</div>
  <h1 style="margin-top:22px"><span class="l"><span>The art</span></span><span class="l"><span class="out">of speed.</span></span></h1>
@@ -111,8 +136,11 @@ section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-
  <div class="hstats"><div><b data-n="11">0</b><span>Teams</span></div><div><b data-n="22">0</b><span>Drivers</span></div><div><b data-n="24">0</b><span>Rounds planned</span></div></div>
  <div class="cue">SCROLL TO ACCELERATE</div>
  <div class="road"></div>
- <svg id="car" viewBox="0 0 420 110"><use href="#car"/></svg>
-</section>
+ <div class="ghost">FORMULA ONE</div>
+ <svg class="rc" viewBox="0 0 420 110" style="color:#00d2be;bottom:calc(9vh + 30px);width:min(42vw,430px);animation-duration:7s"><use href="#car"/></svg>
+ <svg class="rc" viewBox="0 0 420 110" style="color:#ff8000;bottom:calc(9vh + 58px);width:min(28vw,290px);animation-duration:11s;animation-delay:2s;opacity:.35;filter:blur(1.2px)"><use href="#car"/></svg>
+ <svg class="rc" viewBox="0 0 420 110" style="color:#3671c6;bottom:calc(9vh + 14px);width:min(34vw,350px);animation-duration:9s;animation-delay:4s"><use href="#car"/></svg>
+ <svg id="car" viewBox="0 0 420 110"><use href="#car"/></svg></div></section>
 
 <div class="mq"><div id="mq"></div></div>
 
@@ -169,18 +197,24 @@ section{padding:11vh 5vw}.hero{padding-top:14vh}#car{width:118vw}.hstats b{font-
 <footer><div class="big">No lift.<br><span class="out">No limits.</span></div>
 <p>Independent fan project, not affiliated with Formula One. Team and driver names belong to their owners. 2026 results based on Crash.net, ESPN and Formula1.com reporting; line-ups verified against current coverage.</p></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 const T=[["McLaren","MCL40","Mercedes","#ff8000","Lando Norris","Oscar Piastri"],["Mercedes","W17","Mercedes","#00d2be","George Russell","Kimi Antonelli"],["Red Bull","RB22","Red Bull Ford","#3671c6","Max Verstappen","Isack Hadjar"],["Ferrari","SF-26","Ferrari","#e10600","Charles Leclerc","Lewis Hamilton"],["Williams","FW48","Mercedes","#2f7bff","Carlos Sainz","Alex Albon"],["Racing Bulls","VCARB 03","Red Bull Ford","#78a8ff","Liam Lawson","Arvid Lindblad"],["Aston Martin","AMR26","Honda","#18a08f","Fernando Alonso","Lance Stroll"],["Haas","VF-26","Ferrari","#d9d9d9","Oliver Bearman","Esteban Ocon"],["Audi","R26","Audi","#ff2a2a","Nico Hülkenberg","Gabriel Bortoleto"],["Alpine","A526","Mercedes","#2a9dff","Pierre Gasly","Franco Colapinto"],["Cadillac","MAC-26","Ferrari","#c5bba5","Sergio Pérez","Valtteri Bottas"]];
-const MEDIA={heroVideo:"",heroPoster:"",teams:{"McLaren":"https://cdn-8.motorsport.com/images/mgl/0qgPdxkY/s700/mclaren-mcl40-livery.jpg","Mercedes":"https://cdn-3.motorsport.com/images/amp/6x7ZlJ8Y/s6/mercedes-w17-livery.jpg","Red Bull":"https://cdn-3.motorsport.com/images/mgl/YXypvDP6/s1100/red-bull-racing-rb22.jpg","Ferrari":"https://storage.googleapis.com/fp-media/1/2026/01/SF-26MainPicture.jpg","Williams":"https://cdn-6.motorsport.com/images/amp/0kZAdko6/s1000/williams-fw48-4.jpg","Racing Bulls":"https://player.hu/uploads/2026/01/rb.jpg","Aston Martin":"https://cdn-1.motorsport.com/images/amp/YMX37qv2/s1000/aston-martin-amr26.jpg","Haas":"https://cdn-7.motorsport.com/images/mgl/2eZgmDaY/s800/haas-vf-26.jpg","Audi":"https://img.band.com.br/image/2026/01/20/audi-apresenta-modelo-r26-para-temporada-2026-da-f1-155247_1200x675.jpg","Alpine":"https://cdn-7.motorsport.com/images/amp/63QmpL82/s6/alpine-a526-livery.jpg","Cadillac":"https://images.carexpert.com.au/resize/960/-/app/uploads/2026/03/2026_Cadillac_MAC26_F1_car_.jpg"},drivers:{"Lando Norris":"drivers/norris.jpg","Oscar Piastri":"drivers/piastri.jpg","George Russell":"drivers/russell.jpg","Kimi Antonelli":"drivers/antonelli.jpg","Max Verstappen":"drivers/verstappen.jpg","Isack Hadjar":"drivers/hadjar.jpg","Charles Leclerc":"drivers/leclerc.jpg","Lewis Hamilton":"drivers/hamilton.jpg","Carlos Sainz":"drivers/sainz.jpg","Alex Albon":"drivers/albon.jpg","Liam Lawson":"drivers/lawson.jpg","Arvid Lindblad":"drivers/lindblad.jpg","Fernando Alonso":"drivers/alonso.jpg","Lance Stroll":"drivers/stroll.jpg","Oliver Bearman":"drivers/bearman.jpg","Esteban Ocon":"drivers/ocon.jpg","Nico Hülkenberg":"drivers/hulkenberg.jpg","Gabriel Bortoleto":"drivers/bortoleto.jpg","Pierre Gasly":"drivers/gasly.jpg","Franco Colapinto":"drivers/colapinto.jpg","Sergio Pérez":"drivers/perez.jpg","Valtteri Bottas":"drivers/bottas.jpg"}}; // your own licensed media. teams:{"Ferrari":"ferrari.jpg"}  drivers:{"Charles Leclerc":"leclerc.jpg"}
+const MEDIA={heroVideo:"hero.mp4",heroPoster:"hero.jpg",teams:{"McLaren":"https://cdn-8.motorsport.com/images/mgl/0qgPdxkY/s700/mclaren-mcl40-livery.jpg","Mercedes":"https://cdn-3.motorsport.com/images/amp/6x7ZlJ8Y/s6/mercedes-w17-livery.jpg","Red Bull":"https://cdn-3.motorsport.com/images/mgl/YXypvDP6/s1100/red-bull-racing-rb22.jpg","Ferrari":"https://storage.googleapis.com/fp-media/1/2026/01/SF-26MainPicture.jpg","Williams":"https://cdn-6.motorsport.com/images/amp/0kZAdko6/s1000/williams-fw48-4.jpg","Racing Bulls":"https://player.hu/uploads/2026/01/rb.jpg","Aston Martin":"https://cdn-1.motorsport.com/images/amp/YMX37qv2/s1000/aston-martin-amr26.jpg","Haas":"https://cdn-7.motorsport.com/images/mgl/2eZgmDaY/s800/haas-vf-26.jpg","Audi":"https://img.band.com.br/image/2026/01/20/audi-apresenta-modelo-r26-para-temporada-2026-da-f1-155247_1200x675.jpg","Alpine":"https://cdn-7.motorsport.com/images/amp/63QmpL82/s6/alpine-a526-livery.jpg","Cadillac":"https://images.carexpert.com.au/resize/960/-/app/uploads/2026/03/2026_Cadillac_MAC26_F1_car_.jpg"},drivers:{"Lando Norris":"drivers/norris.jpg","Oscar Piastri":"drivers/piastri.jpg","George Russell":"drivers/russell.jpg","Kimi Antonelli":"drivers/antonelli.jpg","Max Verstappen":"drivers/verstappen.jpg","Isack Hadjar":"drivers/hadjar.jpg","Charles Leclerc":"drivers/leclerc.jpg","Lewis Hamilton":"drivers/hamilton.jpg","Carlos Sainz":"drivers/sainz.jpg","Alex Albon":"drivers/albon.jpg","Liam Lawson":"drivers/lawson.jpg","Arvid Lindblad":"drivers/lindblad.jpg","Fernando Alonso":"drivers/alonso.jpg","Lance Stroll":"drivers/stroll.jpg","Oliver Bearman":"drivers/bearman.jpg","Esteban Ocon":"drivers/ocon.jpg","Nico Hülkenberg":"drivers/hulkenberg.jpg","Gabriel Bortoleto":"drivers/bortoleto.jpg","Pierre Gasly":"drivers/gasly.jpg","Franco Colapinto":"drivers/colapinto.jpg","Sergio Pérez":"drivers/perez.jpg","Valtteri Bottas":"drivers/bottas.jpg"}}; // your own licensed media. teams:{"Ferrari":"ferrari.jpg"}  drivers:{"Charles Leclerc":"leclerc.jpg"}
 const $=s=>document.querySelector(s);
-if(MEDIA.heroVideo){const v=document.createElement("video");v.className="hvid";v.src=MEDIA.heroVideo;v.poster=MEDIA.heroPoster;v.muted=v.loop=v.playsInline=v.autoplay=true;v.setAttribute("playsinline","");$("#top").prepend(v)}
+if(MEDIA.heroVideo){document.documentElement.classList.add("hasvid");const mk=c=>{const v=document.createElement("video");v.className="hv "+c;v.src=MEDIA.heroVideo;v.poster=MEDIA.heroPoster;v.muted=v.loop=v.playsInline=v.autoplay=true;v.setAttribute("playsinline","");v.play().catch(()=>{});return v};$(".hs").prepend(mk("hvb"),mk("hvm"))}
 $("#rail").innerHTML=T.map((t,i)=>`<div class="tc" style="--c:${t[3]}">${MEDIA.teams[t[0]]?`<img class="tm" loading="lazy" src="${MEDIA.teams[t[0]]}" alt="${t[0]} ${t[1]}" onerror="this.remove()">`:""}<div class="no">${String(i+1).padStart(2,"0")}</div><div><small>${t[1]}</small><h3>${t[0]}</h3><span class="pu">${t[2]} POWER</span><svg class="mini" viewBox="0 0 420 110"><use href="#car"/></svg></div><div class="dr">${[t[4],t[5]].map(n=>`<span class="dv">${MEDIA.drivers[n]?`<img class="av" src="${MEDIA.drivers[n]}" alt="${n}" onerror="this.replaceWith(Object.assign(document.createElement('i'),{className:'av',textContent:'${n.split(" ").map(w=>w[0]).join("").slice(0,2)}'}))">`:`<i class="av">${n.split(" ").map(w=>w[0]).join("").slice(0,2)}</i>`}${n}</span>`).join("")}</div></div>`).join("");
 const NUM={"Lando Norris":1,"Oscar Piastri":81,"George Russell":63,"Kimi Antonelli":12,"Max Verstappen":3,"Isack Hadjar":6,"Charles Leclerc":16,"Lewis Hamilton":44,"Carlos Sainz":55,"Alex Albon":23,"Liam Lawson":30,"Arvid Lindblad":41,"Fernando Alonso":14,"Lance Stroll":18,"Oliver Bearman":87,"Esteban Ocon":31,"Nico Hülkenberg":27,"Gabriel Bortoleto":5,"Pierre Gasly":10,"Franco Colapinto":43,"Sergio Pérez":11,"Valtteri Bottas":77};
-$("#pw").innerHTML=T.flatMap(t=>[t[4],t[5]].map(n=>{const [a,...b]=n.split(" ");return `<div class="po reveal" data-n="${n}" style="--c:${t[3]}"><b class="pn">${NUM[n]??""}</b><span class="add">+ PHOTO</span>${MEDIA.drivers[n]?`<img loading="lazy" src="${MEDIA.drivers[n]}" alt="${n}" onerror="this.remove()">`:""}<div class="pi"><small>${t[0]}</small><h3>${a}<br>${b.join(" ")}</h3></div></div>`})).join("");
+$("#pw").innerHTML=T.flatMap(t=>[t[4],t[5]].map(n=>{const [a,...b]=n.split(" ");return `<div class="po reveal" data-n="${n}" style="--c:${t[3]}"><b class="pn">${NUM[n]??""}</b><span class="add">+ PHOTO</span><i class="gl"></i>${MEDIA.drivers[n]?`<img loading="lazy" src="${MEDIA.drivers[n]}" alt="${n}" onerror="this.remove()">`:""}<div class="pi"><small>${t[0]}</small><h3>${a}<br>${b.join(" ")}</h3></div></div>`})).join("");
 function setImg(po,src){let im=po.querySelector("img");if(!im){im=document.createElement("img");po.insertBefore(im,po.querySelector(".pi"))}im.src=src}
 document.querySelectorAll(".po").forEach(po=>{const n=po.dataset.n;let st=null;try{st=localStorage.getItem("f1p:"+n)}catch(e){}if(st)setImg(po,st);
 const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.hidden=true;po.append(inp);po.addEventListener("click",()=>inp.click());
 inp.onchange=()=>{const f=inp.files[0];if(!f)return;const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{const k=Math.min(1,700/i.width),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);const d=c.toDataURL("image/jpeg",.82);try{localStorage.setItem("f1p:"+n,d)}catch(e){}setImg(po,d);URL.revokeObjectURL(u)};i.src=u}});
+function fx2(){const vh=innerHeight,hov=matchMedia("(hover:hover)").matches;
+document.querySelectorAll(".po").forEach(po=>{const r=po.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const p=(r.top+r.height/2-vh/2)/vh;po.style.setProperty("--py",(p*-26)+"px");if(!hov)po.style.setProperty("--rx",(p*-4)+"deg")});
+const ln=document.querySelector("#lane");if(ln){const r=ln.getBoundingClientRect(),p=clamp((vh-r.top)/(vh+r.height));document.querySelectorAll(".lc").forEach((c,i)=>{const w=c.getBoundingClientRect().width||300,sp=[1,.9,.8,.7][i];c.style.transform=`translateX(${-w+p*(innerWidth+w*2)*sp}px) skewX(-10deg)`})}
+const g=document.querySelector(".ghost");if(g)g.style.transform=`translateX(${-scrollY*.35}px)`}
+if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".po").forEach(po=>{po.addEventListener("mousemove",e=>{const r=po.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;po.style.setProperty("--ry",(x-.5)*7+"deg");po.style.setProperty("--rx",(.5-y)*7+"deg");po.style.setProperty("--mx",x*100+"%");po.style.setProperty("--my",y*100+"%")});po.addEventListener("mouseleave",()=>{po.style.setProperty("--rx","0deg");po.style.setProperty("--ry","0deg")})});
 $("#mq").innerHTML=("<span>Formula</span><span>One</span><span>2026</span><span>No lift</span><span>Full send</span><span>Pole</span>").repeat(8);
 $("#lines").innerHTML=Array.from({length:14},(_,i)=>`<i style="top:${15+i*5.2}%;left:${Math.random()*40+30}%;width:${80+Math.random()*220}px;animation-duration:${.6+Math.random()*1.2}s;animation-delay:${Math.random()*2}s"></i>`).join("");
 const steps=[...document.querySelectorAll(".step")],tp=$("#tp"),L=tp.getTotalLength(),tg=$("#tg"),dot=$("#dot");
@@ -194,9 +228,73 @@ function fx(){
  const k=Math.max(0,Math.min(3,Math.floor(p*3.999)));steps.forEach((s,i)=>s.classList.toggle("on",i===k));
  const hp=clamp(prog($("#teams"))/.85),rail=$("#rail");rail.style.transform=`translateX(${-hp*Math.max(0,rail.scrollWidth-innerWidth+innerWidth*.08)}px)`;
 }
-let b=0;addEventListener("scroll",()=>{if(!b){b=1;requestAnimationFrame(()=>{fx();b=0})}},{passive:true});addEventListener("resize",fx);fx();
+let b=0;addEventListener("scroll",()=>{if(!b){b=1;requestAnimationFrame(()=>{fx();fx2();b=0})}},{passive:true});addEventListener("resize",()=>{fx();fx2()});fx();fx2();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll("[data-n]").forEach(count);io.unobserve(e.target)}),{threshold:.2});
 document.querySelectorAll(".reveal,.hstats").forEach(e=>io.observe(e));
 function count(el){const n=+el.dataset.n,t0=performance.now();(function f(t){const k=clamp((t-t0)/1600),e=1-Math.pow(1-k,4);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(f)})(t0)}
 if(matchMedia("(hover:hover)").matches)document.querySelectorAll(".tc").forEach(c=>{c.addEventListener("mousemove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(800px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`});c.addEventListener("mouseleave",()=>c.style.transform="")});
-</script></body></html>
+</script>
+<script>
+(function(){
+if(document.documentElement.classList.contains("hasvid"))return;
+if(!window.THREE){document.documentElement.classList.add("nogl");return}
+const cv=document.getElementById("gl"),hero=document.getElementById("top");let R;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"})}catch(e){document.documentElement.classList.add("nogl");return}
+R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.2;R.outputEncoding=THREE.sRGBEncoding;
+const S=new THREE.Scene();S.background=new THREE.Color(0x07080a);S.fog=new THREE.Fog(0x07080a,9,34);
+const C=new THREE.PerspectiveCamera(38,1,.1,80);
+// studio-style environment for real metal/paint reflections
+const es=new THREE.Scene();es.background=new THREE.Color(0x0c0d10);
+const sb=(x,y,z,w,h,c,rx,ry)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(5),side:2}));m.position.set(x,y,z);m.rotation.set(rx||0,ry||0,0);es.add(m)};
+sb(0,8,0,16,6,0xffffff,Math.PI/2);sb(-8,3,0,9,3,0xcfe3ff,0,Math.PI/2);sb(8,2,2,7,2,0xffd9b0,0,-Math.PI/2);sb(0,2,-8,12,3,0xff3b30);sb(0,2,8,14,2,0xffffff);
+S.environment=new THREE.PMREMGenerator(R).fromScene(es,.04).texture;
+// car
+const M=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r});
+const body=M(0xd10a0a,.5,.26),carb=M(0x0b0b0d,.5,.4),tyre=M(0x0a0a0a,0,.9),rim=M(0x9a9ca3,1,.22),white=M(0xf4f4f4,.1,.35);
+const car=new THREE.Group(),Bx=THREE.BoxGeometry,Cy=THREE.CylinderGeometry;
+const add=(g,m,x,y,z,rx,ry,rz)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx||0,ry||0,rz||0);car.add(o);return o};
+add(new Bx(2.5,.42,.62),body,0,.42,0);
+add(new Cy(.07,.27,2.1,28),body,2.05,.33,0,0,0,-Math.PI/2);
+[-1,1].forEach(k=>{add(new Bx(1.35,.34,.34),body,-.1,.38,.55*k);add(new Bx(.5,.22,.04),carb,2.95,.22,.95*k);add(new Bx(.58,.46,.04),carb,-2.45,.95,.54*k)});
+add(new Bx(1.3,.46,.4),body,-1.45,.5,0);add(new Bx(.5,.4,.3),body,-.35,.82,0);add(new Bx(4.3,.04,1.32),carb,-.1,.12,0);
+add(new Bx(.45,.05,1.9),carb,2.95,.14,0);add(new Bx(.5,.05,1.05),carb,-2.45,.95,0);add(new Bx(.4,.04,1.05),white,-2.4,1.08,0);add(new Bx(.1,.52,.12),carb,-2.2,.68,0);
+add(new THREE.SphereGeometry(.13,20,16),white,.3,.76,0);add(new THREE.TorusGeometry(.3,.03,8,24,Math.PI),carb,.3,.68,0);
+[1.65,-1.55].forEach(x=>[.3,.46].forEach(y=>add(new Cy(.018,.018,1.6,8),carb,x,y,0,Math.PI/2)));
+const wheel=(x,r,w,z)=>{const g=new THREE.Group();g.name="w";g.position.set(x,r,z);const t=new THREE.Mesh(new Cy(r,r,w,36),tyre);t.rotation.x=Math.PI/2;const m=new THREE.Mesh(new Cy(r*.64,r*.64,w+.02,24),rim);m.rotation.x=Math.PI/2;g.add(t,m);for(let i=0;i<5;i++){const b=new THREE.Mesh(new Bx(r*1.2,.03,w+.03),carb);b.rotation.z=i*Math.PI/5;g.add(b)}car.add(g)};
+[-1,1].forEach(k=>{wheel(1.65,.34,.36,.82*k);wheel(-1.55,.37,.5,.84*k)});
+S.add(car);
+const mg=new THREE.Group(),mir=car.clone();mg.scale.y=-1;mg.add(mir);S.add(mg);
+const W=[],WM=[];car.traverse(o=>{if(o.name==="w")W.push(o)});mir.traverse(o=>{if(o.name==="w")WM.push(o)});
+// moving asphalt
+const cc=document.createElement("canvas");cc.width=1024;cc.height=512;const x=cc.getContext("2d");x.fillStyle="#0e0f12";x.fillRect(0,0,1024,512);
+for(let i=0;i<9000;i++){x.fillStyle="rgba("+(60+Math.random()*60|0)+","+(60+Math.random()*60|0)+","+(65+Math.random()*60|0)+","+Math.random()*.16+")";x.fillRect(Math.random()*1024,Math.random()*512,1+Math.random()*2,1+Math.random()*2)}
+x.fillStyle="#d8d8dc";x.fillRect(0,106,1024,7);x.fillRect(0,400,1024,7);for(let i=0;i<1024;i+=128){x.fillRect(i,181,64,5);x.fillRect(i,326,64,5)}
+const tx=new THREE.CanvasTexture(cc);tx.wrapS=tx.wrapT=THREE.RepeatWrapping;tx.repeat.set(2.5,1);tx.anisotropy=8;tx.encoding=THREE.sRGBEncoding;
+const fl=new THREE.Mesh(new THREE.PlaneGeometry(80,16),new THREE.MeshStandardMaterial({map:tx,metalness:.25,roughness:.42,transparent:true,opacity:.8}));fl.rotation.x=-Math.PI/2;fl.renderOrder=1;S.add(fl);
+const sc=document.createElement("canvas");sc.width=sc.height=128;const sx=sc.getContext("2d"),gr=sx.createRadialGradient(64,64,4,64,64,64);gr.addColorStop(0,"rgba(0,0,0,.85)");gr.addColorStop(1,"rgba(0,0,0,0)");sx.fillStyle=gr;sx.fillRect(0,0,128,128);
+const sh=new THREE.Mesh(new THREE.PlaneGeometry(5.6,2.4),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.set(-.1,.02,0);sh.renderOrder=2;S.add(sh);
+// lights
+const k=new THREE.DirectionalLight(0xfff1e0,1.5);k.position.set(4,6,3);const r=new THREE.DirectionalLight(0x6fa8ff,1.7);r.position.set(-5,3,-4);const u=new THREE.PointLight(0xff1a10,2.4,6);u.position.set(0,.06,0);S.add(k,r,u);
+// speed streaks
+const SK=[];for(let i=0;i<70;i++){const L=2+Math.random()*5,m=new THREE.Mesh(new Bx(L,.012,.012),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.12+Math.random()*.25}));m.position.set(Math.random()*44-22,.05+Math.random()*2.2,(Math.random()<.5?-1:1)*(2+Math.random()*5));S.add(m);SK.push(m)}
+// camera shots
+const P=[[6.2,1.5,5.6],[3.4,.75,4.4],[-.5,.95,6.6],[-5.2,.9,3.8],[-6.4,1.7,-.2]],T=[[0,.45,0],[1.2,.35,0],[0,.4,0],[-.8,.45,0],[0,.5,0]],N=["FRONT QUARTER","TRACK SIDE","HEAD ON","REAR QUARTER","FULL SEND"];
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),lp=(a,b,t)=>a+(b-a)*t,sm=t=>t*t*(3-2*t);
+const cam=(A,f)=>{const n=A.length-1,i=Math.min(n-1,Math.floor(f*n)),t=sm(f*n-i);return A[i].map((v,j)=>lp(v,A[i+1][j],t))};
+const tl=[...document.querySelectorAll(".hs .eyebrow,.hs h1,.hs p.lead,.hs .hstats")],spd=document.getElementById("spd"),shot=document.getElementById("shot");
+function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;R.setSize(w,h,false);C.aspect=w/h;C.fov=w/h<.8?54:38;C.setViewOffset(w,h,0,h*.1,w,h);C.updateProjectionMatrix()}
+addEventListener("resize",size);size();
+let vis=true,last=performance.now(),off=0;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(hero);
+(function loop(now){requestAnimationFrame(loop);if(!vis)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+const b=hero.getBoundingClientRect(),p=cl(-b.top/(b.height-innerHeight));
+const v=10+p*46;off-=v*dt/32*1;tx.offset.x=((off%1)+1)%1;
+SK.forEach(m=>{m.position.x-=v*dt*1.3;if(m.position.x<-24)m.position.x+=48});
+const wr=v*dt/.36;W.concat(WM).forEach(w=>w.rotation.z-=wr);
+car.position.y=Math.sin(t*38)*.004;car.rotation.z=Math.sin(t*1.7)*.004;mir.position.y=car.position.y;
+const cp=cam(P,p),tg=cam(T,p);C.position.set(cp[0]+Math.sin(t*.8)*.07,cp[1]+Math.sin(t*1.2)*.035,cp[2]+Math.cos(t*.6)*.05);C.lookAt(tg[0],tg[1],tg[2]);
+const f=1-cl((p-.05)/.12);tl.forEach(e=>{e.style.opacity=f;e.style.transform="translateY("+(1-f)*-30+"px)"});
+spd.textContent=Math.round(60+p*282+Math.sin(t*3)*3);shot.textContent=N[Math.round(p*4)];
+R.render(S,C)})(last);
+})();
+</script>
+</body></html>
